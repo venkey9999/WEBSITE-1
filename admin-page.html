@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal</title>
+  <link rel="stylesheet" href="admin-page.css">
+</head>
+<body>
+
+<!-- Admin Login Page -->
+<section class="login-container" id="login-page">
+  <h2>Admin Login</h2>
+  <form class="form-box" id="login-form">
+    <label>Email</label>
+    <input type="email" id="admin-email" placeholder="Enter admin email" required>
+    
+    <label>Password</label>
+    <input type="password" id="admin-password" placeholder="Enter password" required>
+    
+    <button type="submit">Login</button>
+    <p class="error-msg" id="login-error" style="display:none;">Invalid email or password</p>
+  </form>
+</section>
+
+<!-- Admin Dashboard -->
+<section class="dashboard" id="dashboard" style="display:none;">
+  <h1>Welcome, Admin</h1>
+  
+  <!-- Add New User -->
+  <div class="card">
+    <h2>Add New User</h2>
+    <form class="form-box" id="add-user-form">
+      <label>Name</label>
+      <input type="text" id="user-name" placeholder="Full Name" required>
+      
+      <label>Email</label>
+      <input type="email" id="user-email" placeholder="User Email" required>
+      
+      <label>Role</label>
+      <select id="user-role" required>
+        <option value="">Select Role</option>
+        <option value="student">Student</option>
+        <option value="instructor">Instructor</option>
+        <option value="admin">Admin</option>
+      </select>
+      
+      <button type="submit">Send Invite</button>
+      <p class="error-msg" id="user-error" style="display:none;">Email already exists</p>
+      <p class="success-msg" id="user-success" style="display:none;">Invitation sent!</p>
+    </form>
+  </div>
+  
+  <!-- Reset User Password -->
+  <div class="card">
+    <h2>Reset User Password</h2>
+    <form class="form-box" id="reset-password-form">
+      <label>User Email</label>
+      <input type="email" id="reset-email" placeholder="Enter user email" required>
+      
+      <button type="button" id="send-reset">Send Reset Email</button>
+      
+      <div class="manual-reset">
+        <label>Manual Password Override</label>
+        <input type="text" id="manual-password" placeholder="Enter new password">
+        <button type="submit">Set New Password</button>
+      </div>
+      <p class="success-msg" id="reset-success" style="display:none;">Password reset successfully!</p>
+    </form>
+  </div>
+</section>
+
+<script >
+    // Simulated admin credentials
+const ADMIN_EMAIL = "admin@example.com";
+const ADMIN_PASSWORD = "admin123";
+
+// Simulated user storage
+let users = ["student@example.com", "instructor@example.com"];
+
+// Handle login
+document.getElementById("login-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  
+  const email = document.getElementById("admin-email").value.trim();
+  const password = document.getElementById("admin-password").value.trim();
+  
+  if(email === ADMIN_EMAIL && password === ADMIN_PASSWORD){
+    document.getElementById("login-error").style.display = "none";
+    document.getElementById("login-page").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+  } else {
+    document.getElementById("login-error").style.display = "block";
+  }
+});
+
+// Handle Add User
+document.getElementById("add-user-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  
+  const userEmail = document.getElementById("user-email").value.trim();
+  const userName = document.getElementById("user-name").value.trim();
+  const userRole = document.getElementById("user-role").value;
+  
+  if(users.includes(userEmail)){
+    document.getElementById("user-error").style.display = "block";
+    document.getElementById("user-success").style.display = "none";
+  } else {
+    users.push(userEmail);
+    document.getElementById("user-error").style.display = "none";
+    document.getElementById("user-success").style.display = "block";
+    document.getElementById("add-user-form").reset();
+  }
+});
+
+// Handle Password Reset
+document.getElementById("send-reset").addEventListener("click", function() {
+  const email = document.getElementById("reset-email").value.trim();
+  if(email){
+    alert(`A reset email has been sent to ${email} (simulated).`);
+  }
+});
+
+document.getElementById("reset-password-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  
+  const email = document.getElementById("reset-email").value.trim();
+  const newPassword = document.getElementById("manual-password").value.trim();
+  
+  if(email && newPassword){
+    document.getElementById("reset-success").style.display = "block";
+    document.getElementById("manual-password").value = "";
+  }
+});
+
+</script>
+</body>
+</html>

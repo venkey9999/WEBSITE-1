@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Course</title>
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="create course.css">
+</head>
+<body>
+
+  <div class="course-builder">
+    <h2><i class="fa-solid fa-book-open"></i> Create Course</h2>
+
+    <div class="input-group">
+      <label for="title">Course Title</label>
+      <input type="text" id="title" placeholder="Enter course title"/>
+    </div>
+
+    <div class="input-group">
+      <label for="description">Course Description</label>
+      <textarea id="description" rows="3" placeholder="Describe your course"></textarea>
+    </div>
+    <div>
+    <a href="#" class="button" id="addModuleBtn"><i class="fa-solid fa-plus"></i> Add Module</a>
+    <a href="#" class="button" id="publishBtn"><i class="fa-solid fa-paper-plane"></i> Publish Course</a>
+    <a href="#" class="button" id="backBtn"><i class="fa-solid fa-revers-arrow"></i> Back</a>
+  </div>
+
+  <script>
+    const modulesList = document.getElementById('modulesList');
+    const addModuleBtn = document.getElementById('addModuleBtn');
+    let moduleCount = 0;
+
+    addModuleBtn.onclick = function() {
+      moduleCount++;
+      const moduleDiv = document.createElement('div');
+      moduleDiv.className = 'module-item';
+      moduleDiv.innerText = 'Module ' + moduleCount + ': New Module';
+      modulesList.appendChild(moduleDiv);
+    };
+  </script>
+</body>
+</html>
